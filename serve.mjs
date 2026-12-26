@@ -1,0 +1,2 @@
+import http from 'http'; import { readFile } from 'fs/promises';
+http.createServer(async (q, r) => { try { const p = decodeURI(q.url.split('?')[0]); const b = await readFile('.' + (p === '/' ? '/index.html' : p)); r.writeHead(200, { 'content-type': p.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8', 'cache-control': 'no-store' }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(4173, '127.0.0.1');

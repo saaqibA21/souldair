@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kitchen, SOUL by Dair</title><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/kitchen.css"></head><body>
+<form id="login" hidden><p class="logo">SOUL<small>by Dair</small></p><label for="pin">Staff PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required><p id="lerr" role="alert"></p><button class="btn">Open the kitchen screen</button></form>
+<div id="app" hidden><header><p class="logo">SOUL</p><p id="link" role="status"></p><button id="sound">Turn sound on</button><button id="stock">Sold out</button><button id="pause">Pause phone orders</button><a href="/qr">QR cards</a></header>
+<p id="lost" role="alert" hidden>Connection lost. New orders will not show until it returns. Check the Wi-Fi.</p><p id="held" hidden>Phone orders are paused. Tables are told to order at the counter.</p>
+<main><section data-s="new"><h2>New <b></b></h2><div></div></section><section data-s="cooking"><h2>Cooking <b></b></h2><div></div></section><section data-s="ready"><h2>Ready <b></b></h2><div></div></section></main>
+<div id="undo" role="status" hidden><span></span><button>Undo</button></div>
+<dialog id="stockd" aria-labelledby="sh"><button class="x" aria-label="Close">×</button><h2 id="sh">Tap a dish that has run out</h2><div id="list"></div></dialog></div>
+<script type="module" src="/kitchen.js"></script></body></html>

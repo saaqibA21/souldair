@@ -1,0 +1,30 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "soul",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "serve.mjs"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "table",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "table/server.mjs"
+      ],
+      "port": 4180
+    },
+    {
+      "name": "table-wifi",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "table/server.mjs",
+        "--wifi"
+      ],
+      "port": 4180
+    }
+  ]
+}

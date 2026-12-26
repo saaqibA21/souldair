@@ -1,0 +1,31 @@
+{
+  "name": "soul-by-dair",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build.mjs",
+    "start": "node serve.mjs",
+    "build:royal": "node build.mjs royal",
+    "table": "node table/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^6.0.0",
+    "@fontsource-variable/josefin-sans": "^6.0.0",
+    "@fontsource/anton": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/bowlby-one": "^6.0.0",
+    "@fontsource/chango": "^6.0.0",
+    "@fontsource/dela-gothic-one": "^6.0.0",
+    "@fontsource/gasoek-one": "^6.0.0",
+    "@fontsource/shrikhand": "^6.0.0",
+    "cannon-es": "^0.20.0",
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4",
+    "three": "^0.188.0"
+  }
+}

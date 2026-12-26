@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOUL by Dair</title>
+<meta name="description" content="Smash burgers, Nashville hot chicken and loaded fries in Nungambakkam, Chennai. Open noon to 3:45am.">
+<meta name="theme-color" content="#5bb6de">
+<!--css-->
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<header>
+  <a class="logo" href="#smash" aria-label="SOUL by Dair, back to top">SOUL<small>by Dair</small></a>
+  <nav aria-label="Sections">
+    <a href="#smash">Smash</a><a href="#menu">Menu</a><a href="#sauce">Sauce</a><a href="#tray">Tray</a><a href="#drinks">Drinks</a><a href="#late">Late</a>
+  </nav>
+  <button id="sound" class="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m16.5 9.5 5 5m0-5-5 5"/></svg></button>
+  <button id="bag" class="bag" aria-haspopup="dialog"><span id="bagn">0 items</span><b id="bagt">₹0</b></button>
+</header>
+
+<main>
+<section id="smash" class="tall">
+  <div class="stick">
+    <div class="word" id="sw" aria-hidden="true">SOUL</div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="hero-l">
+      <h1>Smashed with onions. Served till 3:45am.</h1>
+      <p id="layer-note">Soul's Onion Smash, layer by layer. Scroll to take it apart.</p>
+    </div>
+    <ol class="layers" id="layers"></ol>
+    <div class="buy"><span class="price">₹549</span><button class="btn" data-add="onion">Add the Onion Smash</button></div>
+  </div>
+</section>
+
+<section id="menu">
+  <img class="prop a" data-thumb="lkorean" alt=""><img class="prop b" data-thumb="nutella" alt=""><img class="prop c" data-thumb="cookie" alt="">
+  <h2 class="sr">The menu</h2>
+  <div class="book" id="book" aria-live="polite"></div>
+  <div class="chapters" id="chapters" role="group" aria-label="Menu chapters"></div>
+</section>
+
+<section id="sauce">
+  <div class="word" id="cw" aria-hidden="true">NASHVILLE</div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="sauce-l">
+    <h2>Turn it up.</h2>
+    <p>One chicken burger, five ways. Turn the knob.</p>
+    <fieldset class="stove" id="stove"><legend class="sr">Choose a chicken burger</legend><div class="knob" id="knob"><i></i></div></fieldset>
+  </div>
+  <div class="sauce-r">
+    <h3 id="cname"></h3><p id="cnote"></p>
+    <div class="seg" role="radiogroup" aria-label="Size"><label><input type="radio" name="dbl" value="" checked>Single</label><label><input type="radio" name="dbl" value="2">Double</label></div>
+    <div class="buy2"><span class="price" id="cprice"></span><button class="btn" id="cadd">Add to order</button></div>
+  </div>
+</section>
+
+<section id="tray">
+  <canvas aria-label="A wooden board with the dishes you have dropped on it" role="img"></canvas>
+  <div class="tray-l"><h2>Drop dinner.</h2><p>Tap a dish and it lands on the board. Tap the board to make it all jump.</p><div class="picks" id="picks"></div></div>
+  <div class="printer"><div class="slot"></div><div class="paper"><div class="slip" id="slip"></div></div>
+    <div class="tray-b"><button class="btn" id="trayadd">Add the tray</button><button class="link" id="trayclear">Clear</button></div></div>
+</section>
+
+<section id="drinks">
+  <div class="word" id="dw" aria-hidden="true">LAGOON</div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="drink-b"><div class="drink-t"><h2 id="dname"></h2><p id="dnote"></p></div><button class="arrow" id="dprev" aria-label="Previous drink">←</button><div class="dots" id="dots"></div><button class="arrow" id="dnext" aria-label="Next drink">→</button><span class="price" id="dprice"></span><button class="btn" id="dadd">Add to order</button></div>
+</section>
+
+<section id="late">
+  <div class="word" aria-hidden="true">3:45</div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="late-l"><h2>Last call is 3:45am.</h2><p id="status"></p>
+    <div class="acts"><a class="btn" href="tel:+918248496241">Call 82484 96241</a><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=13.0612742757,80.2494575590">Get directions</a></div></div>
+  <div class="late-r"><h3>Giant Milk Chocochunk Cookies</h3><p>For the ride home.</p><div class="buy2"><span class="price">₹239</span><button class="btn" data-add="cookie">Add to order</button></div></div>
+  <footer>
+    <p><b>Find us</b>New 25, Old 14, Wallace Garden 3rd Street, Thousand Lights, Nungambakkam, Chennai 600006</p>
+    <p><b>Hours</b>Noon to 3:45am</p>
+    <p><b>Rated 4.4</b>on Zomato, from 3,777 delivery ratings</p>
+    <p><b>Prices</b>As listed on Zomato, 26 December 2026. Dishes shown are 3D illustrations.</p>
+  </footer>
+</section>
+</main>
+
+<dialog id="order" aria-labelledby="oh"><form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="oh">Your order</h2><ul id="lines"></ul><div class="total"><span>Total</span><b id="ototal"></b></div>
+  <p class="fine" id="ofine">Prices are from the Zomato listing. Confirm when you call.</p>
+  <a class="btn" href="tel:+918248496241">Call it in</a><button class="btn ghost" id="copy">Copy order</button><a class="link" target="_blank" rel="noopener" href="https://www.zomato.com/chennai/soul-by-dair-1-nungambakkam/order">Order delivery on Zomato</a>
+</dialog>
+<div id="say" role="status" aria-live="polite"></div>
+<!--js-->
+</body></html>

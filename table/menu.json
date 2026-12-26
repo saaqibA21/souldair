@@ -1,0 +1,574 @@
+[
+ {
+  "name": "Chicken burgers",
+  "dishes": [
+   {
+    "id": "classic",
+    "name": "The Classic",
+    "note": "Fried thigh, house bun, house sauces",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "classic",
+      "label": "Single",
+      "price": 449
+     },
+     {
+      "id": "classic2",
+      "label": "Double",
+      "price": 699
+     }
+    ]
+   },
+   {
+    "id": "cheesy",
+    "name": "Cheesy Juicy Crispy",
+    "note": "Fried thigh loaded with cheese sauce",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "cheesy",
+      "label": "Single",
+      "price": 479
+     },
+     {
+      "id": "cheesy2",
+      "label": "Double",
+      "price": 729
+     }
+    ]
+   },
+   {
+    "id": "korean",
+    "name": "Korean Chicken",
+    "note": "Crispy thigh tossed in house gochujang",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "korean",
+      "label": "Single",
+      "price": 479
+     },
+     {
+      "id": "korean2",
+      "label": "Double",
+      "price": 729
+     }
+    ]
+   },
+   {
+    "id": "nash",
+    "name": "Nashville Hot Fried",
+    "note": "Dipped in signature hot oil. Spicy",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "nash",
+      "label": "Single",
+      "price": 479
+     },
+     {
+      "id": "nash2",
+      "label": "Double",
+      "price": 729
+     }
+    ]
+   },
+   {
+    "id": "grill",
+    "name": "Grill Master",
+    "note": "Minced chicken, slow-grilled, sauced",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "grill",
+      "label": "Single",
+      "price": 439
+     },
+     {
+      "id": "grill2",
+      "label": "Double",
+      "price": 699
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Beef burgers",
+  "dishes": [
+   {
+    "id": "onion",
+    "name": "Soul's Onion Smash",
+    "note": "Two patties smashed with onions, double cheese",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "onion",
+      "label": "",
+      "price": 549
+     }
+    ]
+   },
+   {
+    "id": "smash",
+    "name": "Soul's Smash",
+    "note": "Two smashed patties, double cheese, signature sauce",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "smash",
+      "label": "",
+      "price": 539
+     }
+    ]
+   },
+   {
+    "id": "trinity",
+    "name": "The Holy Trinity",
+    "note": "Three smashed patties, cheese on each",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "trinity",
+      "label": "",
+      "price": 619
+     }
+    ]
+   },
+   {
+    "id": "dd",
+    "name": "The Double Double",
+    "note": "Two plus two: four patties, cheese between",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "dd",
+      "label": "",
+      "price": 689
+     }
+    ]
+   },
+   {
+    "id": "steak",
+    "name": "The Steakhouse Supreme",
+    "note": "Premium steak ground in house, melted cheese, caramelised onions",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "steak",
+      "label": "",
+      "price": 519
+     }
+    ]
+   },
+   {
+    "id": "steak2",
+    "name": "Ultimate Steakhouse Supreme",
+    "note": "Two house-ground steak patties, each with cheese and caramelised onions",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "steak2",
+      "label": "",
+      "price": 689
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Veg burgers",
+  "dishes": [
+   {
+    "id": "potato",
+    "name": "Potato Paradise",
+    "note": "Aloo and corn tikki with a cheesy centre",
+    "diet": "v",
+    "sizes": [
+     {
+      "id": "potato",
+      "label": "",
+      "price": 379
+     }
+    ]
+   },
+   {
+    "id": "paneer",
+    "name": "Paneer Tikka Triumph",
+    "note": "Paneer grilled in creamy tikka sauce",
+    "diet": "v",
+    "sizes": [
+     {
+      "id": "paneer",
+      "label": "",
+      "price": 389
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Fries",
+  "dishes": [
+   {
+    "id": "fries",
+    "name": "Classic Fries",
+    "note": "Thick cut, skin on, salted",
+    "diet": "v",
+    "sizes": [
+     {
+      "id": "fries",
+      "label": "",
+      "price": 209
+     }
+    ]
+   },
+   {
+    "id": "spiced",
+    "name": "Soul Spiced Fries",
+    "note": "House spice blend",
+    "diet": "v",
+    "sizes": [
+     {
+      "id": "spiced",
+      "label": "",
+      "price": 219
+     }
+    ]
+   },
+   {
+    "id": "cfries",
+    "name": "Cheesy Loaded Fries",
+    "note": "Cheese and sauces",
+    "diet": "v",
+    "sizes": [
+     {
+      "id": "cfries",
+      "label": "",
+      "price": 269
+     }
+    ]
+   },
+   {
+    "id": "lchick",
+    "name": "Chicken Loaded Fries",
+    "note": "Classic fried chicken pops on top",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "lchick",
+      "label": "",
+      "price": 399
+     }
+    ]
+   },
+   {
+    "id": "lsweet",
+    "name": "Sweet Chilli Chicken Loaded Fries",
+    "note": "Sweet chilli chicken, sauces",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "lsweet",
+      "label": "",
+      "price": 409
+     }
+    ]
+   },
+   {
+    "id": "lkorean",
+    "name": "Korean Chicken Loaded Fries",
+    "note": "Korean fried chicken pops",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "lkorean",
+      "label": "",
+      "price": 409
+     }
+    ]
+   },
+   {
+    "id": "lsmash",
+    "name": "Smash Supreme Loaded Fries",
+    "note": "Smashed beef, double cheese",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "lsmash",
+      "label": "",
+      "price": 439
+     }
+    ]
+   },
+   {
+    "id": "lnash",
+    "name": "Soul's Nashville Chicken Loaded Fries",
+    "note": "Nashville fried chicken pops",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "lnash",
+      "label": "",
+      "price": 499
+     }
+    ]
+   },
+   {
+    "id": "lshrimp",
+    "name": "Shrimply Loaded Fries",
+    "note": "Crispy fried shrimp, signature sauce",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "lshrimp",
+      "label": "",
+      "price": 519
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Pops",
+  "dishes": [
+   {
+    "id": "pclassic",
+    "name": "Classic Pops",
+    "note": "Southern fried, no mess",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "pclassic",
+      "label": "",
+      "price": 329
+     }
+    ]
+   },
+   {
+    "id": "pcheesy",
+    "name": "Cheesy Pops",
+    "note": "Cheese seasoning, signature sauces",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "pcheesy",
+      "label": "",
+      "price": 289
+     }
+    ]
+   },
+   {
+    "id": "pmessy",
+    "name": "Messy Pops",
+    "note": "Loaded with signature sauces",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "pmessy",
+      "label": "",
+      "price": 349
+     }
+    ]
+   },
+   {
+    "id": "pangry",
+    "name": "Angry Pops",
+    "note": "Nashville hot seasoning",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "pangry",
+      "label": "",
+      "price": 399
+     }
+    ]
+   },
+   {
+    "id": "pkorean",
+    "name": "Korean Pops",
+    "note": "Tossed in Korean sauce",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "pkorean",
+      "label": "",
+      "price": 399
+     }
+    ]
+   },
+   {
+    "id": "psweet",
+    "name": "Sweet Chill Pops",
+    "note": "Sweet chilli seasoning",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "psweet",
+      "label": "",
+      "price": 399
+     }
+    ]
+   },
+   {
+    "id": "pshrimp",
+    "name": "Shrimply The Best",
+    "note": "Crispy fried shrimp, signature sauce",
+    "diet": "n",
+    "sizes": [
+     {
+      "id": "pshrimp",
+      "label": "",
+      "price": 429
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Shakes",
+  "dishes": [
+   {
+    "id": "coffee",
+    "name": "Cold Coffee",
+    "note": "The classic",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "coffee",
+      "label": "",
+      "price": 229
+     }
+    ]
+   },
+   {
+    "id": "biscoff",
+    "name": "Thick Biscoff",
+    "note": "The thickest shake here",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "biscoff",
+      "label": "",
+      "price": 399
+     }
+    ]
+   },
+   {
+    "id": "nutella",
+    "name": "Signature Nutella Shake",
+    "note": "Creamy, heavy on the Nutella",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "nutella",
+      "label": "",
+      "price": 379
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Mojitos",
+  "dishes": [
+   {
+    "id": "blue",
+    "name": "Blue Lagoon",
+    "note": "",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "blue",
+      "label": "",
+      "price": 139
+     }
+    ]
+   },
+   {
+    "id": "lime",
+    "name": "Lime Mint",
+    "note": "",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "lime",
+      "label": "",
+      "price": 179
+     }
+    ]
+   },
+   {
+    "id": "passion",
+    "name": "Passionate In Blu",
+    "note": "",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "passion",
+      "label": "",
+      "price": 139
+     }
+    ]
+   },
+   {
+    "id": "rasp",
+    "name": "Raspberry",
+    "note": "",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "rasp",
+      "label": "",
+      "price": 139
+     }
+    ]
+   },
+   {
+    "id": "melon",
+    "name": "Watermelon",
+    "note": "",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "melon",
+      "label": "",
+      "price": 139
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Cookie and water",
+  "dishes": [
+   {
+    "id": "cookie",
+    "name": "Giant Milk Chocochunk Cookies",
+    "note": "Soft, chewy, puddles of milk chocolate",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "cookie",
+      "label": "",
+      "price": 239
+     }
+    ]
+   },
+   {
+    "id": "water",
+    "name": "Soul Water Bottle",
+    "note": "750 ml",
+    "diet": "",
+    "sizes": [
+     {
+      "id": "water",
+      "label": "",
+      "price": 40
+     }
+    ]
+   }
+  ]
+ }
+]

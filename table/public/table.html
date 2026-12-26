@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0906"><meta name="robots" content="noindex"><title>Order at your table, SOUL by Dair</title>
+<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/table.css"></head><body>
+<header><p class="logo">SOUL<small>by Dair</small></p><h1 id="tno"></h1></header>
+<div id="orders" aria-live="polite"></div>
+<p id="notice" role="status" hidden></p>
+<nav id="cats" aria-label="Menu sections"></nav>
+<main id="menu"><p class="load">Loading the menu</p></main>
+<div id="bar" hidden><button class="btn" id="open"><span id="bn"></span><b id="bt"></b></button></div>
+<dialog id="cart" aria-labelledby="ch"><button class="x" id="close" aria-label="Close">×</button><h2 id="ch">Check your order</h2><ul id="lines"></ul>
+<label for="note">Note for the kitchen</label><textarea id="note" maxlength="200" rows="2" placeholder="Allergies, less spicy, no onion"></textarea>
+<p class="tot"><span>Total</span><b id="total"></b></p><p class="fine">Pay at the counter. The restaurant's bill is final.</p><p id="err" role="alert" hidden></p><button class="btn" id="send">Send to kitchen</button></dialog>
+<script type="module" src="/table.js"></script></body></html>

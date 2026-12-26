@@ -1,0 +1,8 @@
+{
+  "name": "soul-table-ordering",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.mjs", "wifi": "node server.mjs --wifi" },
+  "dependencies": { "qrcode": "^1.5.4" }
+}

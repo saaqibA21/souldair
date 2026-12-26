@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SOUL by Dair</title>
+<meta name="description" content="SOUL by Dair, burgers in Nungambakkam, Chennai. Noon to 3:45am.">
+<meta name="theme-color" content="#14120c">
+<!--css-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 200 134"><text x="100" y="92" text-anchor="middle" fill="currentColor" font-family="Anton,Impact,sans-serif" font-size="102" textLength="196" lengthAdjust="spacingAndGlyphs">SOUL</text><g fill="currentColor" font-family="'Josefin Sans',sans-serif" font-weight="300" font-size="27"><text x="48" y="127">by</text><text x="83" y="127">D</text><text x="125" y="127">I</text><text x="135" y="127">R</text></g><path d="M103 127 112 107.5 121 127" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol></svg>
+<a class="skip" href="#menu">Skip to the menu</a>
+<header>
+  <a href="#hall" class="mark" aria-label="SOUL by Dair, back to the top"><svg><use href="#logo"/></svg></a>
+  <nav aria-label="Sections"><a href="#counter">Order</a><a href="#table">The table</a><a href="#menu">The menu</a><a href="#visit">Visit</a></nav>
+  <button id="bag" aria-haspopup="dialog">Your order <b id="bagn">0</b></button>
+</header>
+<main>
+<section id="hall"><div class="stick">
+  <canvas aria-hidden="true"></canvas><div class="veil"></div>
+  <div class="open" data-at="0"><h1><svg role="img" aria-label="SOUL by Dair"><use href="#logo"/></svg></h1><p>Nungambakkam, Chennai. Noon to 3:45am.</p></div>
+  <p class="line" data-at=".28">Every bun is made in the house.</p>
+  <p class="line" data-at=".5">The steak is ground here too.</p>
+  <div id="till" inert><h2>What will you have?</h2><div id="picks"></div><div class="t-a"><button class="btn" id="tsum">Review order</button><a class="btn line-b" href="#menu">Full menu</a></div></div>
+</div><span id="counter"></span></section>
+
+<section id="table">
+  <canvas aria-hidden="true"></canvas>
+  <div class="t-l"><h2>From the grill to the board</h2><div class="sig" id="sig" role="group" aria-label="Signature dishes"></div></div>
+  <div class="t-r" aria-live="polite"><h3 id="sname"></h3><p id="snote"></p><div class="pay"><span id="sprice"></span><button class="btn" id="sadd">Add to order</button></div></div>
+</section>
+
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 1600 150" preserveAspectRatio="xMidYMid slice"><path id="w" d="M-900 95C-600 20-300 20 0 85S600 150 900 80 1500 20 1800 85 2400 150 2700 80" fill="none"/><text><textPath id="wt" href="#w"></textPath></text></svg></div>
+
+<section id="menu">
+  <div class="card">
+    <svg class="mlogo" aria-hidden="true"><use href="#logo"/></svg><h2 class="sr">The menu</h2><hr>
+    <div class="cols"><div id="c1"></div><div class="plate" aria-hidden="true"><div class="dish"><img id="pimg" alt=""><span id="pname"></span></div></div><div id="c2"></div></div>
+    <p class="key"><i class="diet v"></i>Veg <i class="diet n"></i>Non-veg <span>Two prices are single and double.</span></p>
+  </div>
+</section>
+
+<section id="visit">
+  <canvas aria-hidden="true"></canvas><div class="veil"></div>
+  <div class="v-in"><h2>The lanterns stay lit until 3:45am</h2><p id="status"></p>
+    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=13.0612742757,80.2494575590">Get directions</a><a class="btn line-b" href="tel:+918248496241">Call 82484 96241</a></div></div>
+</section>
+</main>
+<footer>
+  <p><b>Address</b>New 25, Old 14, Wallace Garden 3rd Street, Thousand Lights, Nungambakkam, Chennai 600006</p>
+  <p><b>Hours</b>Noon to 3:45am</p><p><b>Kitchen</b>Halal, as marked on the house menu</p>
+  <p><b>Prices</b>As listed on Zomato, 26 December 2026. Dishes and hall are 3D illustrations.</p>
+</footer>
+<dialog id="order" aria-labelledby="oh"><form method="dialog"><button class="x" aria-label="Close">×</button></form><h2 id="oh">Your order</h2><ul id="lines"></ul><div class="tot"><span>Total</span><b id="ototal"></b></div><p class="fine">Prices are from the Zomato listing. Confirm when you call.</p><a class="btn" href="tel:+918248496241">Call to order</a><button class="btn line-b" id="copy">Copy order</button><a class="lnk" target="_blank" rel="noopener" href="https://www.zomato.com/chennai/soul-by-dair-1-nungambakkam/order">Order delivery on Zomato</a></dialog>
+<div id="say" role="status"></div>
+<!--js-->
+</body></html>
