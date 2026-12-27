@@ -7,18 +7,23 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 
-const here = path.dirname(fileURLToPath(import.meta.url)), pub = path.join(here, 'public'), E = process.env;
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = fs.existsSync(path.join(here, 'menu.json')) ? here : process.cwd();
+const pub = path.join(root, 'public'), E = process.env, onVercel = !!E.VERCEL;
 const wifi = process.argv.includes('--wifi'), port = +E.PORT || 4180, host = E.HOST || (wifi ? '0.0.0.0' : '127.0.0.1');
 const lan = Object.values(os.networkInterfaces()).flat().find(a => a.family === 'IPv4' && !a.internal)?.address;
-const site = (E.PUBLIC_URL || `http://${wifi && lan ? lan : 'localhost'}:${port}`).replace(/\/+$/, '');
+const vercelUrl = E.VERCEL_PROJECT_PRODUCTION_URL || E.VERCEL_URL;
+const site = (E.PUBLIC_URL || (vercelUrl ? `https://${vercelUrl}` : `http://${wifi && lan ? lan : 'localhost'}:${port}`)).replace(/\/+$/, '');
 const tables = Math.min(200, Math.max(1, +E.TABLES || 20));
-const dir = E.DATA_DIR || path.join(here, 'data'); fs.mkdirSync(dir, { recursive: true });
+const dir = E.DATA_DIR || (onVercel ? path.join(os.tmpdir(), 'soul-table-data') : path.join(root, 'data')); fs.mkdirSync(dir, { recursive: true });
 
 /* ---------- things that must survive a restart ---------- */
 const save = (f, v) => { const p = path.join(dir, f); fs.writeFileSync(p + '.tmp', JSON.stringify(v)); fs.renameSync(p + '.tmp', p); };
 const load = (f, d) => { const p = path.join(dir, f); if (!fs.existsSync(p)) return d; return JSON.parse(fs.readFileSync(p, 'utf8')); }; // a damaged file stops the start rather than wiping orders
-const keys = load('settings.json', null) || { secret: crypto.randomBytes(24).toString('hex'), pin: String(crypto.randomInt(100000, 1000000)) };
-if (!fs.existsSync(path.join(dir, 'settings.json'))) save('settings.json', keys);
+const needFile = !(E.QR_SECRET && E.KITCHEN_PIN);
+const keys = needFile ? (load('settings.json', null) || { secret: crypto.randomBytes(24).toString('hex'), pin: String(crypto.randomInt(100000, 1000000)) }) : {};
+if (needFile && !fs.existsSync(path.join(dir, 'settings.json'))) save('settings.json', keys);
+if (onVercel && needFile) console.warn('SOUL table ordering: set QR_SECRET and KITCHEN_PIN in Vercel environment variables so QR codes and PIN persist across cold starts.');
 const secret = E.QR_SECRET || keys.secret, pin = String(E.KITCHEN_PIN || keys.pin);
 const state = load('orders.json', { orders: [], soldOut: [], paused: false });
 const keep = () => { if (state.orders.length > 1500) state.orders = state.orders.filter((o, i, a) => live(o) || i > a.length - 1000); save('orders.json', state); };
@@ -31,7 +36,7 @@ const isTable = (n, k) => Number.isInteger(n) && n >= 1 && n <= tables && same(k
 const isStaff = q => same((q.headers.cookie || '').match(/(?:^|;\s*)soul_staff=([a-f0-9]+)/)?.[1] || '', pass);
 
 /* ---------- menu: names and prices come from menu.json, never from the phone ---------- */
-const menu = JSON.parse(fs.readFileSync(path.join(here, 'menu.json'), 'utf8')), price = new Map();
+const menu = JSON.parse(fs.readFileSync(path.join(root, 'menu.json'), 'utf8')), price = new Map();
 for (const c of menu) for (const d of c.dishes) for (const s of d.sizes) { if (!(Number.isInteger(s.price) && s.price > 0) || price.has(s.id)) throw Error(`menu.json: check the price or id of "${d.name}" (${s.id})`); price.set(s.id, { name: d.name + (s.label ? `, ${s.label.toLowerCase()}` : ''), price: s.price }); }
 
 /* ---------- kitchen live feed ---------- */
@@ -105,7 +110,13 @@ async function route(q, r) {
   throw new Stop(404, 'Not found');
 }
 
-http.createServer((q, r) => {
+const handler = (q, r) => {
   r.setHeader('x-content-type-options', 'nosniff'); r.setHeader('referrer-policy', 'no-referrer'); r.setHeader('x-frame-options', 'DENY');
   route(q, r).catch(e => { const known = e instanceof Stop; if (!known) console.error(e); if (r.headersSent) return r.end(); r.writeHead(known ? e.code : 500, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); r.end(JSON.stringify({ error: known ? e.message : 'Something went wrong here. Please order at the counter.', ...(known && e.more) })); });
-}).listen(port, host, () => console.log(`SOUL table ordering\n  Kitchen screen  ${site}/kitchen\n  QR cards        ${site}/qr\n  Staff PIN       ${E.KITCHEN_PIN ? 'set by KITCHEN_PIN' : 'in ' + path.join(dir, 'settings.json')}`));
+};
+
+if (!onVercel) {
+  http.createServer(handler).listen(port, host, () => console.log(`SOUL table ordering\n  Kitchen screen  ${site}/kitchen\n  QR cards        ${site}/qr\n  Staff PIN       ${E.KITCHEN_PIN ? 'set by KITCHEN_PIN' : 'in ' + path.join(dir, 'settings.json')}`));
+}
+
+export default handler;
