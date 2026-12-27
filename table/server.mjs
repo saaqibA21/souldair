@@ -78,7 +78,9 @@ async function route(q, r) {
   const staff = () => { if (!isStaff(q)) throw new Stop(401, 'Enter the staff PIN'); };
 
   if (get && /^\/t\/\d+\/[a-f0-9]+$/.test(p)) return file('table.html');
-  if (get && p === '/') return file('scan.html');
+  if (get && (p === '/' || p === '/index' || p === '/index.html')) return file('index.html');
+  if (get && (p === '/royal' || p === '/royal.html')) return file('royal.html');
+  if (get && (p === '/scan' || p === '/scan.html')) return file('scan.html');
   if (get && p === '/kitchen') return file('kitchen.html');
   if (get && p === '/qr') return file('qr.html');
   if (get && p === '/health') return json({ ok: true });
